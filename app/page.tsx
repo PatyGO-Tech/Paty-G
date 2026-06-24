@@ -21,7 +21,7 @@ export default function Home() {
           display: "flex", gap: "2.5rem", listStyle: "none",
           fontSize: "0.65rem", letterSpacing: "0.25em", fontWeight: 200,
         }}>
-          {["ARCHITEKTUR", "VITALITÄT", "GLORIA", "BEGEGNUNG"].map((item) => (
+          {["INTELLIGENCE", "VITALITÄT", "GLORIA", "BEGEGNUNG"].map((item) => (
             <li key={item}>
               <a href={`#${item.toLowerCase()}`} style={{
                 color: "var(--secondary)", textDecoration: "none",
@@ -111,12 +111,13 @@ export default function Home() {
       }}>
         {[
           {
-            id: "architektur",
+            id: "intelligence",
             num: "I",
-            title: "ARCHITEKTUR",
-            sub: "KI & Digitale Intelligenz",
+            title: "INTELLIGENCE",
+            sub: "KI & Digitale Architektur",
             desc: "Prozess-Struktur, DORA-Compliance und KI-gestützte Vertragsassistenz. Wo Logik auf Eleganz trifft.",
             accent: false,
+            img: "https://picsum.photos/seed/arch42/900/600",
           },
           {
             id: "vitalität",
@@ -125,6 +126,7 @@ export default function Home() {
             sub: "Kraft & Bewegung",
             desc: "Zertifizierte Trainerin. Kein Studio-Klischee — sondern die Ästhetik eines Muskels in voller Konzentration.",
             accent: false,
+            img: "https://picsum.photos/seed/sport77/900/600",
           },
           {
             id: "gloria",
@@ -133,6 +135,7 @@ export default function Home() {
             sub: "Reflexion & Selbstwahrnehmung",
             desc: "Nicht ein Tool. Ein Partner. Ein intelligentes System zur Selbstreflexion — das Herzstück dieser Seite.",
             accent: true,
+            img: "https://picsum.photos/seed/soul13/900/600",
           },
           {
             id: "begegnung",
@@ -141,6 +144,7 @@ export default function Home() {
             sub: "Stille & Empathie",
             desc: "Der Raum der Stille. Ich bin hier, wenn du zuhören oder sprechen willst.",
             accent: false,
+            img: "https://picsum.photos/seed/still91/900/600",
           },
         ].map((pillar) => (
           <div
@@ -152,7 +156,7 @@ export default function Home() {
               position: "relative",
               overflow: "hidden",
               cursor: "default",
-              minHeight: "320px",
+              minHeight: "420px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "flex-end",
@@ -160,17 +164,58 @@ export default function Home() {
             onMouseEnter={e => {
               const el = e.currentTarget.querySelector(".pillar-line") as HTMLElement;
               if (el) el.style.width = "100%";
+              const img = e.currentTarget.querySelector(".pillar-img") as HTMLElement;
+              if (img) img.style.opacity = "0.7";
+              const title = e.currentTarget.querySelector(".pillar-title") as HTMLElement;
+              if (title) title.style.color = "#e8e4dc";
+              const num = e.currentTarget.querySelector(".pillar-num") as HTMLElement;
+              if (num) num.style.color = "var(--copper)";
+              const sub = e.currentTarget.querySelector(".pillar-sub") as HTMLElement;
+              if (sub) sub.style.color = "var(--secondary)";
+              const desc = e.currentTarget.querySelector(".pillar-desc") as HTMLElement;
+              if (desc) desc.style.color = "#7a6f60";
             }}
             onMouseLeave={e => {
               const el = e.currentTarget.querySelector(".pillar-line") as HTMLElement;
               if (el) el.style.width = "0%";
+              const img = e.currentTarget.querySelector(".pillar-img") as HTMLElement;
+              if (img) img.style.opacity = "0.35";
+              const title = e.currentTarget.querySelector(".pillar-title") as HTMLElement;
+              if (title) title.style.color = "var(--cream)";
+              const num = e.currentTarget.querySelector(".pillar-num") as HTMLElement;
+              if (num) num.style.color = "var(--border)";
+              const sub = e.currentTarget.querySelector(".pillar-sub") as HTMLElement;
+              if (sub) sub.style.color = "var(--muted)";
+              const desc = e.currentTarget.querySelector(".pillar-desc") as HTMLElement;
+              if (desc) desc.style.color = "var(--muted)";
             }}
           >
+            {/* Bild-Hintergrund */}
+            <img
+              className="pillar-img"
+              src={pillar.img}
+              alt=""
+              style={{
+                position: "absolute", inset: 0,
+                width: "100%", height: "100%",
+                objectFit: "cover",
+                filter: "grayscale(100%) contrast(1.15)",
+                opacity: 0.35,
+                transition: "opacity 0.6s ease",
+              }}
+            />
+            {/* Gradient-Overlay damit Text lesbar bleibt */}
             <div style={{
+              position: "absolute", inset: 0,
+              background: "linear-gradient(to top, rgba(17,17,16,0.92) 35%, rgba(17,17,16,0.3) 100%)",
+            }} />
+
+            <div className="pillar-num" style={{
               position: "absolute", top: "2.5rem", left: "3rem",
               fontSize: "0.6rem", letterSpacing: "0.4em",
               color: pillar.accent ? "var(--copper)" : "var(--border)",
               fontWeight: 200,
+              transition: "color 0.4s ease",
             }}>
               {pillar.num}
             </div>
@@ -189,25 +234,28 @@ export default function Home() {
               </div>
             )}
 
-            <p style={{
+            <p className="pillar-sub" style={{
               fontSize: "0.6rem", letterSpacing: "0.3em", fontWeight: 200,
               color: "var(--muted)", marginBottom: "0.75rem",
+              transition: "color 0.4s ease", position: "relative", zIndex: 1,
             }}>
               {pillar.sub}
             </p>
-            <h2 style={{
+            <h2 className="pillar-title" style={{
               fontFamily: "var(--font-serif)", fontWeight: 300,
               fontSize: "clamp(1.5rem, 2.5vw, 2.2rem)",
               letterSpacing: "0.08em",
               color: pillar.accent ? "var(--copper)" : "var(--cream)",
               marginBottom: "1.25rem",
               fontStyle: pillar.id === "gloria" ? "italic" : "normal",
+              transition: "color 0.4s ease", position: "relative", zIndex: 1,
             }}>
               {pillar.title}
             </h2>
-            <p style={{
+            <p className="pillar-desc" style={{
               fontSize: "0.8rem", lineHeight: 1.85,
               color: "var(--muted)", maxWidth: "340px", fontWeight: 300,
+              transition: "color 0.4s ease", position: "relative", zIndex: 1,
             }}>
               {pillar.desc}
             </p>
